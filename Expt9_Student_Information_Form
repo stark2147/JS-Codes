@@ -1,315 +1,88 @@
-<!DOCTYPE html>
-<html>
-
+<!DOCTYPE html><html>
 <head>
     <title>Student Information Form</title>
+</head><body><h2>Student Information Form</h2><form>Name:
+<input type="text" id="name"><br><br>
 
-    <style>
+Address:
+<input type="text" id="address"><br><br>
 
-        body {
-            font-family: Arial;
-            background-color: lightblue;
-        }
+City:
+<input type="text" id="city"><br><br>
 
-        .container {
-            width: 400px;
-            margin: 30px auto;
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-        }
+State:
+<input type="text" id="state"><br><br>
 
-        h2 {
-            text-align: center;
-        }
+Gender:
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+<br><br>
 
-        input, select {
-            width: 100%;
-            padding: 8px;
-            margin: 6px 0 12px;
-            box-sizing: border-box;
-        }
+Mobile Number:
+<input type="text" id="mobile"><br><br>
 
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: green;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
+Email ID:
+<input type="text" id="email"><br><br>
 
-        #welcome {
-            display: none;
-            text-align: center;
-        }
+<input type="button" value="Submit" onclick="validateForm()">
 
-        .error {
-            color: red;
-            font-size: 14px;
-        }
+<input type="reset" value="Reset">
 
-    </style>
+</form><p id="msg"></p><script>
 
-</head>
+function validateForm() {
 
-<body>
+    let name = document.getElementById("name").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let city = document.getElementById("city").value.trim();
+    let state = document.getElementById("state").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let email = document.getElementById("email").value.trim();
 
-    <div class="container" id="formPage">
+    let gender = document.querySelector('input[name="gender"]:checked');
 
-        <h2>Student Information Form</h2>
+    let errors = [];
 
-        <form onsubmit="return validateForm()">
+    // Empty field validation
+    if (!name || !address || !city || !state ||
+        !mobile || !email || !gender) {
 
-            <label>Name:</label>
-            <input type="text" id="name">
-            <span id="nameError" class="error"></span>
+        errors.push("All fields are required!");
+    }
 
+    // Name validation
+    if (name && !/^[A-Za-z ]+$/.test(name)) {
+        errors.push("Enter a valid name!");
+    }
 
-            <label>Address:</label>
-            <input type="text" id="address">
-            <span id="addressError" class="error"></span>
+    // Mobile number validation
+    if (mobile && !/^[0-9]{10}$/.test(mobile)) {
+        errors.push("Enter valid 10 digit mobile number!");
+    }
 
+    // Email validation
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errors.push("Enter valid Email ID!");
+    }
 
-            <label>City:</label>
-            <input type="text" id="city">
-            <span id="cityError" class="error"></span>
+    let msg = document.getElementById("msg");
 
+    if (errors.length > 0) {
 
-            <label>State:</label>
-            <input type="text" id="state">
-            <span id="stateError" class="error"></span>
+        msg.innerHTML = errors.join("<br>");
+        msg.style.color = "red";
 
+    }
+    else {
 
-            <label>Gender:</label>
+        document.body.innerHTML =
+            "<h1>Congratulations!</h1>" +
+            "<h2>Welcome " + name + "!</h2>" +
+            "<p>Your information submitted successfully.</p>";
 
-            <select id="gender">
-                <option value="">Select Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-            </select>
+    }
 
-            <span id="genderError" class="error"></span>
+}
 
-
-            <label>Mobile Number:</label>
-            <input type="text" id="mobile">
-            <span id="mobileError" class="error"></span>
-
-
-            <label>Email:</label>
-            <input type="text" id="email">
-            <span id="emailError" class="error"></span>
-
-
-            <br>
-
-            <button type="submit">Submit</button>
-
-        </form>
-
-    </div>
-
-
-    <!-- Welcome Page -->
-
-    <div class="container" id="welcome">
-
-        <h1>Congratulations!</h1>
-
-        <h2>Welcome to the Student Portal</h2>
-
-        <p id="welcomeName"></p>
-
-        <p>Your information has been successfully submitted.</p>
-
-    </div>
-
-
-    <script>
-
-        function validateForm() {
-
-            let valid = true;
-
-            let name = document.getElementById("name").value.trim();
-            let address = document.getElementById("address").value.trim();
-            let city = document.getElementById("city").value.trim();
-            let state = document.getElementById("state").value.trim();
-            let gender = document.getElementById("gender").value;
-            let mobile = document.getElementById("mobile").value.trim();
-            let email = document.getElementById("email").value.trim();
-
-
-            // Clear previous error messages
-
-            document.getElementById("nameError").innerHTML = "";
-            document.getElementById("addressError").innerHTML = "";
-            document.getElementById("cityError").innerHTML = "";
-            document.getElementById("stateError").innerHTML = "";
-            document.getElementById("genderError").innerHTML = "";
-            document.getElementById("mobileError").innerHTML = "";
-            document.getElementById("emailError").innerHTML = "";
-
-
-            // Name Validation
-
-            let namePattern = /^[A-Za-z ]+$/;
-
-            if (name == "") {
-
-                document.getElementById("nameError").innerHTML =
-                    "Please enter your name.";
-
-                valid = false;
-
-            }
-
-            else if (!namePattern.test(name)) {
-
-                document.getElementById("nameError").innerHTML =
-                    "Name should contain only letters.";
-
-                valid = false;
-
-            }
-
-
-            // Address Validation
-
-            if (address == "") {
-
-                document.getElementById("addressError").innerHTML =
-                    "Please enter your address.";
-
-                valid = false;
-
-            }
-
-
-            // City Validation
-
-            if (city == "") {
-
-                document.getElementById("cityError").innerHTML =
-                    "Please enter your city.";
-
-                valid = false;
-
-            }
-
-            else if (!namePattern.test(city)) {
-
-                document.getElementById("cityError").innerHTML =
-                    "Enter a valid city name.";
-
-                valid = false;
-
-            }
-
-
-            // State Validation
-
-            if (state == "") {
-
-                document.getElementById("stateError").innerHTML =
-                    "Please enter your state.";
-
-                valid = false;
-
-            }
-
-            else if (!namePattern.test(state)) {
-
-                document.getElementById("stateError").innerHTML =
-                    "Enter a valid state name.";
-
-                valid = false;
-
-            }
-
-
-            // Gender Validation
-
-            if (gender == "") {
-
-                document.getElementById("genderError").innerHTML =
-                    "Please select your gender.";
-
-                valid = false;
-
-            }
-
-
-            // Mobile Number Validation
-
-            let mobilePattern = /^[6-9][0-9]{9}$/;
-
-            if (mobile == "") {
-
-                document.getElementById("mobileError").innerHTML =
-                    "Please enter your mobile number.";
-
-                valid = false;
-
-            }
-
-            else if (!mobilePattern.test(mobile)) {
-
-                document.getElementById("mobileError").innerHTML =
-                    "Enter a valid 10-digit mobile number.";
-
-                valid = false;
-
-            }
-
-
-            // Email Validation
-
-            let emailPattern =
-                /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
-
-            if (email == "") {
-
-                document.getElementById("emailError").innerHTML =
-                    "Please enter your email.";
-
-                valid = false;
-
-            }
-
-            else if (!emailPattern.test(email)) {
-
-                document.getElementById("emailError").innerHTML =
-                    "Enter a valid email address.";
-
-                valid = false;
-
-            }
-
-
-            // Display Welcome Page
-
-            if (valid) {
-
-                document.getElementById("formPage").style.display = "none";
-
-                document.getElementById("welcome").style.display = "block";
-
-                document.getElementById("welcomeName").innerHTML =
-                    "Welcome, " + name + "!";
-
-                return false;
-
-            }
-
-            return false;
-
-        }
-
-    </script>
-
-</body>
-
+</script></body>
 </html>
