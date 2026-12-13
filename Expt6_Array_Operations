@@ -2,92 +2,98 @@
 <html>
 
 <head>
-    <title>Countdown Timer</title>
+    <title>Array Operations</title>
 </head>
 
 <body>
 
-    <h2>Countdown Timer</h2>
+    <h2>Array Operations</h2>
 
-    <label>Enter Target Date and Time:</label>
+    <p id="array">Array: Apple, Banana, Mango, Orange, Grapes</p>
 
-    <input type="datetime-local" id="targetDate">
 
-    <button onclick="startCountdown()">Start Countdown</button>
+    <h3>1. Remove Specific Element</h3>
 
-    <h2 id="result">
-        00 Days 00 Hours 00 Minutes 00 Seconds
-    </h2>
+    <input type="text" id="removeValue" placeholder="Enter element">
+
+    <button onclick="removeElement()">Remove</button>
+
+
+    <h3>2. Check Array Contains Value</h3>
+
+    <input type="text" id="checkValue" placeholder="Enter value">
+
+    <button onclick="checkElement()">Check</button>
+
+
+    <h3>3. Empty Array</h3>
+
+    <button onclick="emptyArray()">Empty Array</button>
+
+
+    <p id="result"></p>
 
 
     <script>
 
-        let countdown;
-
-        function startCountdown() {
-
-            clearInterval(countdown);
-
-            let target = document.getElementById("targetDate").value;
-
-            if (target == "") {
-
-                alert("Please select a date and time.");
-
-                return;
-            }
-
-            let targetDate = new Date(target).getTime();
-
-            countdown = setInterval(function() {
-
-                let currentDate = new Date().getTime();
-
-                let difference = targetDate - currentDate;
+        let fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
 
 
-                if (difference <= 0) {
+        function displayArray() {
 
-                    clearInterval(countdown);
-
-                    document.getElementById("result").innerHTML =
-                        "Time's Up!";
-
-                    return;
-                }
+            document.getElementById("array").innerHTML =
+                "Array: " + fruits.join(", ");
+        }
 
 
-                let days = Math.floor(
-                    difference / (1000 * 60 * 60 * 24)
-                );
+        function removeElement() {
 
+            let value = document.getElementById("removeValue").value;
 
-                let hours = Math.floor(
-                    (difference % (1000 * 60 * 60 * 24))
-                    / (1000 * 60 * 60)
-                );
+            let index = fruits.indexOf(value);
 
+            if (index != -1) {
 
-                let minutes = Math.floor(
-                    (difference % (1000 * 60 * 60))
-                    / (1000 * 60)
-                );
-
-
-                let seconds = Math.floor(
-                    (difference % (1000 * 60))
-                    / 1000
-                );
-
+                fruits.splice(index, 1);
 
                 document.getElementById("result").innerHTML =
-                    days + " Days " +
-                    hours + " Hours " +
-                    minutes + " Minutes " +
-                    seconds + " Seconds";
+                    value + " removed from array.";
 
-            }, 1000);
+            } else {
 
+                document.getElementById("result").innerHTML =
+                    value + " not found.";
+            }
+
+            displayArray();
+        }
+
+
+        function checkElement() {
+
+            let value = document.getElementById("checkValue").value;
+
+            if (fruits.includes(value)) {
+
+                document.getElementById("result").innerHTML =
+                    value + " is present in the array.";
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                    value + " is not present in the array.";
+            }
+        }
+
+
+        function emptyArray() {
+
+            fruits = [];
+
+            document.getElementById("result").innerHTML =
+                "Array has been emptied.";
+
+            displayArray();
         }
 
     </script>
