@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Countdown Timer</title>
+</head>
+
+<body>
+
+    <h2>Countdown Timer</h2>
+
+    <label>Enter Target Date and Time:</label>
+
+    <input type="datetime-local" id="targetDate">
+
+    <button onclick="startCountdown()">Start Countdown</button>
+
+    <h2 id="result">
+        00 Days 00 Hours 00 Minutes 00 Seconds
+    </h2>
+
+
+    <script>
+
+        let countdown;
+
+        function startCountdown() {
+
+            clearInterval(countdown);
+
+            let target = document.getElementById("targetDate").value;
+
+            if (target == "") {
+
+                alert("Please select a date and time.");
+
+                return;
+            }
+
+            let targetDate = new Date(target).getTime();
+
+            countdown = setInterval(function() {
+
+                let currentDate = new Date().getTime();
+
+                let difference = targetDate - currentDate;
+
+
+                if (difference <= 0) {
+
+                    clearInterval(countdown);
+
+                    document.getElementById("result").innerHTML =
+                        "Time's Up!";
+
+                    return;
+                }
+
+
+                let days = Math.floor(
+                    difference / (1000 * 60 * 60 * 24)
+                );
+
+
+                let hours = Math.floor(
+                    (difference % (1000 * 60 * 60 * 24))
+                    / (1000 * 60 * 60)
+                );
+
+
+                let minutes = Math.floor(
+                    (difference % (1000 * 60 * 60))
+                    / (1000 * 60)
+                );
+
+
+                let seconds = Math.floor(
+                    (difference % (1000 * 60))
+                    / 1000
+                );
+
+
+                document.getElementById("result").innerHTML =
+                    days + " Days " +
+                    hours + " Hours " +
+                    minutes + " Minutes " +
+                    seconds + " Seconds";
+
+            }, 1000);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
