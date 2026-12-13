@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>String Operations</title>
+</head>
+
+<body>
+
+    <h2>String Operations</h2>
+
+    <input type="text" id="str" placeholder="Enter a string">
+
+    <br><br>
+
+    <button onclick="reverseString()">Reverse</button>
+
+    <button onclick="replaceChar()">Replace Character</button>
+
+    <button onclick="palindrome()">Check Palindrome</button>
+
+    <p id="result"></p>
+
+
+    <script>
+
+        function reverseString() {
+
+            let str = document.getElementById("str").value;
+
+            let reverse = str.split("").reverse().join("");
+
+            document.getElementById("result").innerHTML =
+                "Reversed String: " + reverse;
+        }
+
+
+        function replaceChar() {
+
+            let str = document.getElementById("str").value;
+
+            let oldChar = prompt("Enter character to replace:");
+
+            let newChar = prompt("Enter new character:");
+
+            let result = str.split(oldChar).join(newChar);
+
+            document.getElementById("result").innerHTML =
+                "New String: " + result;
+        }
+
+
+        function palindrome() {
+
+            let str = document.getElementById("str").value;
+
+            let reverse = str.split("").reverse().join("");
+
+            if (str === reverse) {
+
+                document.getElementById("result").innerHTML =
+                    "The string is a Palindrome";
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                    "The string is not a Palindrome";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
