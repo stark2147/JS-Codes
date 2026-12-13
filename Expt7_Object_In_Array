@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Array Operations</title>
+</head>
+
+<body>
+
+    <h2>Array Operations</h2>
+
+    <p id="array">Array: Apple, Banana, Mango, Orange, Grapes</p>
+
+
+    <h3>1. Remove Specific Element</h3>
+
+    <input type="text" id="removeValue" placeholder="Enter element">
+
+    <button onclick="removeElement()">Remove</button>
+
+
+    <h3>2. Check Array Contains Value</h3>
+
+    <input type="text" id="checkValue" placeholder="Enter value">
+
+    <button onclick="checkElement()">Check</button>
+
+
+    <h3>3. Empty Array</h3>
+
+    <button onclick="emptyArray()">Empty Array</button>
+
+
+    <p id="result"></p>
+
+
+    <script>
+
+        let fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
+
+
+        function displayArray() {
+
+            document.getElementById("array").innerHTML =
+                "Array: " + fruits.join(", ");
+        }
+
+
+        function removeElement() {
+
+            let value = document.getElementById("removeValue").value;
+
+            let index = fruits.indexOf(value);
+
+            if (index != -1) {
+
+                fruits.splice(index, 1);
+
+                document.getElementById("result").innerHTML =
+                    value + " removed from array.";
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                    value + " not found.";
+            }
+
+            displayArray();
+        }
+
+
+        function checkElement() {
+
+            let value = document.getElementById("checkValue").value;
+
+            if (fruits.includes(value)) {
+
+                document.getElementById("result").innerHTML =
+                    value + " is present in the array.";
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                    value + " is not present in the array.";
+            }
+        }
+
+
+        function emptyArray() {
+
+            fruits = [];
+
+            document.getElementById("result").innerHTML =
+                "Array has been emptied.";
+
+            displayArray();
+        }
+
+    </script>
+
+</body>
+
+</html>
