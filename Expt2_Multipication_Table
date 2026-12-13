@@ -2,83 +2,36 @@
 <html>
 
 <head>
-    <title>Area Calculator</title>
+    <title>Multiplication Table</title>
 </head>
 
 <body>
 
-    <h2>Area Calculator</h2>
+    <h2>Multiplication Table</h2>
 
-    <h3>Triangle</h3>
+    Enter Number:
+    <input type="number" id="num">
 
-    Base:
-    <input type="number" id="base">
+    <button onclick="generateTable()">Generate Table</button>
 
-    Height:
-    <input type="number" id="height">
-
-    <button onclick="triangle()">Calculate</button>
-
-    <p id="triangleResult"></p>
-
-
-    <h3>Rectangle</h3>
-
-    Length:
-    <input type="number" id="length">
-
-    Width:
-    <input type="number" id="width">
-
-    <button onclick="rectangle()">Calculate</button>
-
-    <p id="rectangleResult"></p>
-
-
-    <h3>Circle</h3>
-
-    Radius:
-    <input type="number" id="radius">
-
-    <button onclick="circle()">Calculate</button>
-
-    <p id="circleResult"></p>
+    <p id="result"></p>
 
 
     <script>
 
-        function triangle() {
+        function generateTable() {
 
-            let b = document.getElementById("base").value;
-            let h = document.getElementById("height").value;
+            let n = document.getElementById("num").value;
 
-            let area = 0.5 * b * h;
+            let result = "";
 
-            document.getElementById("triangleResult").innerHTML =
-                "Area of Triangle = " + area;
-        }
+            for (let i = 1; i <= 10; i++) {
 
+                result += n + " × " + i + " = " + (n * i) + "<br>";
 
-        function rectangle() {
+            }
 
-            let l = document.getElementById("length").value;
-            let w = document.getElementById("width").value;
-
-            let area = l * w;
-
-            document.getElementById("rectangleResult").innerHTML =
-                "Area of Rectangle = " + area;
-        }
-
-
-        function circle() {
-
-            let r = document.getElementById("radius").value;
-
-            let area = Math.PI * r * r;
-
-            document.getElementById("circleResult").innerHTML =
-                "Area of Circle = " + area.toFixed(2);
+            document.getElementById("result").innerHTML = result;
         }
 
     </script>
