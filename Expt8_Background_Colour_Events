@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Change Background Color</title>
+</head>
+
+<body>
+
+    <h2>Change Background Color</h2>
+
+    <button onmouseover="changeColor()">
+
+        Move Mouse Over Me
+
+    </button>
+
+    <br><br>
+
+    <input type="text"
+           placeholder="Click here"
+           onfocus="focusColor()">
+
+
+    <script>
+
+        function changeColor() {
+
+            document.body.style.backgroundColor = "lightblue";
+
+        }
+
+
+        function focusColor() {
+
+            document.body.style.backgroundColor = "lightgreen";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
