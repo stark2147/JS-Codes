@@ -2,69 +2,45 @@
 <html>
 
 <head>
-    <title>String Operations</title>
+    <title>Compare Two Strings</title>
 </head>
 
 <body>
 
-    <h2>String Operations</h2>
+    <h2>Compare Two Strings</h2>
 
-    <input type="text" id="str" placeholder="Enter a string">
+    Enter First String:
+    <input type="text" id="str1">
 
     <br><br>
 
-    <button onclick="reverseString()">Reverse</button>
+    Enter Second String:
+    <input type="text" id="str2">
 
-    <button onclick="replaceChar()">Replace Character</button>
+    <br><br>
 
-    <button onclick="palindrome()">Check Palindrome</button>
+    <button onclick="compareStrings()">Compare</button>
 
     <p id="result"></p>
 
 
     <script>
 
-        function reverseString() {
+        function compareStrings() {
 
-            let str = document.getElementById("str").value;
+            let str1 = document.getElementById("str1").value;
 
-            let reverse = str.split("").reverse().join("");
+            let str2 = document.getElementById("str2").value;
 
-            document.getElementById("result").innerHTML =
-                "Reversed String: " + reverse;
-        }
-
-
-        function replaceChar() {
-
-            let str = document.getElementById("str").value;
-
-            let oldChar = prompt("Enter character to replace:");
-
-            let newChar = prompt("Enter new character:");
-
-            let result = str.split(oldChar).join(newChar);
-
-            document.getElementById("result").innerHTML =
-                "New String: " + result;
-        }
-
-
-        function palindrome() {
-
-            let str = document.getElementById("str").value;
-
-            let reverse = str.split("").reverse().join("");
-
-            if (str === reverse) {
+            if (str1 === str2) {
 
                 document.getElementById("result").innerHTML =
-                    "The string is a Palindrome";
+                    "Both strings are equal.";
 
             } else {
 
                 document.getElementById("result").innerHTML =
-                    "The string is not a Palindrome";
+                    "Strings are not equal.";
             }
         }
 
