@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Object and Array</title>
+</head>
+
+<body>
+
+    <h2>Object and Array Operations</h2>
+
+    <button onclick="appendObject()">Append Object</button>
+
+    <button onclick="checkArray()">Check Array</button>
+
+    <p id="result"></p>
+
+
+    <script>
+
+        // Create an array
+        let students = [
+
+            { name: "Rahul", age: 20 },
+
+            { name: "Amit", age: 21 }
+
+        ];
+
+
+        // Append an object to the array
+        function appendObject() {
+
+            let student = {
+
+                name: "Soham",
+                age: 22
+
+            };
+
+            students.push(student);
+
+            document.getElementById("result").innerHTML =
+                "Object added successfully.<br>" +
+                JSON.stringify(students);
+        }
+
+
+        // Check whether object is an array
+        function checkArray() {
+
+            let obj = [1, 2, 3, 4, 5];
+
+            if (Array.isArray(obj)) {
+
+                document.getElementById("result").innerHTML =
+                    "The object is an array.";
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                    "The object is not an array.";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
