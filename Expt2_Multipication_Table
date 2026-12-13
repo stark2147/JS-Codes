@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Area Calculator</title>
+</head>
+
+<body>
+
+    <h2>Area Calculator</h2>
+
+    <h3>Triangle</h3>
+
+    Base:
+    <input type="number" id="base">
+
+    Height:
+    <input type="number" id="height">
+
+    <button onclick="triangle()">Calculate</button>
+
+    <p id="triangleResult"></p>
+
+
+    <h3>Rectangle</h3>
+
+    Length:
+    <input type="number" id="length">
+
+    Width:
+    <input type="number" id="width">
+
+    <button onclick="rectangle()">Calculate</button>
+
+    <p id="rectangleResult"></p>
+
+
+    <h3>Circle</h3>
+
+    Radius:
+    <input type="number" id="radius">
+
+    <button onclick="circle()">Calculate</button>
+
+    <p id="circleResult"></p>
+
+
+    <script>
+
+        function triangle() {
+
+            let b = document.getElementById("base").value;
+            let h = document.getElementById("height").value;
+
+            let area = 0.5 * b * h;
+
+            document.getElementById("triangleResult").innerHTML =
+                "Area of Triangle = " + area;
+        }
+
+
+        function rectangle() {
+
+            let l = document.getElementById("length").value;
+            let w = document.getElementById("width").value;
+
+            let area = l * w;
+
+            document.getElementById("rectangleResult").innerHTML =
+                "Area of Rectangle = " + area;
+        }
+
+
+        function circle() {
+
+            let r = document.getElementById("radius").value;
+
+            let area = Math.PI * r * r;
+
+            document.getElementById("circleResult").innerHTML =
+                "Area of Circle = " + area.toFixed(2);
+        }
+
+    </script>
+
+</body>
+
+</html>
