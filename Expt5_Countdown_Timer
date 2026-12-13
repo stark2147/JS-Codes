@@ -2,46 +2,92 @@
 <html>
 
 <head>
-    <title>Compare Two Strings</title>
+    <title>Countdown Timer</title>
 </head>
 
 <body>
 
-    <h2>Compare Two Strings</h2>
+    <h2>Countdown Timer</h2>
 
-    Enter First String:
-    <input type="text" id="str1">
+    <label>Enter Target Date and Time:</label>
 
-    <br><br>
+    <input type="datetime-local" id="targetDate">
 
-    Enter Second String:
-    <input type="text" id="str2">
+    <button onclick="startCountdown()">Start Countdown</button>
 
-    <br><br>
-
-    <button onclick="compareStrings()">Compare</button>
-
-    <p id="result"></p>
+    <h2 id="result">
+        00 Days 00 Hours 00 Minutes 00 Seconds
+    </h2>
 
 
     <script>
 
-        function compareStrings() {
+        let countdown;
 
-            let str1 = document.getElementById("str1").value;
+        function startCountdown() {
 
-            let str2 = document.getElementById("str2").value;
+            clearInterval(countdown);
 
-            if (str1 === str2) {
+            let target = document.getElementById("targetDate").value;
 
-                document.getElementById("result").innerHTML =
-                    "Both strings are equal.";
+            if (target == "") {
 
-            } else {
+                alert("Please select a date and time.");
 
-                document.getElementById("result").innerHTML =
-                    "Strings are not equal.";
+                return;
             }
+
+            let targetDate = new Date(target).getTime();
+
+            countdown = setInterval(function() {
+
+                let currentDate = new Date().getTime();
+
+                let difference = targetDate - currentDate;
+
+
+                if (difference <= 0) {
+
+                    clearInterval(countdown);
+
+                    document.getElementById("result").innerHTML =
+                        "Time's Up!";
+
+                    return;
+                }
+
+
+                let days = Math.floor(
+                    difference / (1000 * 60 * 60 * 24)
+                );
+
+
+                let hours = Math.floor(
+                    (difference % (1000 * 60 * 60 * 24))
+                    / (1000 * 60 * 60)
+                );
+
+
+                let minutes = Math.floor(
+                    (difference % (1000 * 60 * 60))
+                    / (1000 * 60)
+                );
+
+
+                let seconds = Math.floor(
+                    (difference % (1000 * 60))
+                    / 1000
+                );
+
+
+                document.getElementById("result").innerHTML =
+                    days + " Days " +
+                    hours + " Hours " +
+                    minutes + " Minutes " +
+                    seconds + " Seconds";
+
+            }, 1000);
+
         }
 
     </script>
