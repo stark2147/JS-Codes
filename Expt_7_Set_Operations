@@ -1,0 +1,37 @@
+<!DOCTYPE html><html>
+<head>
+    <title>Set Operations</title>
+</head>
+<body><h2>JavaScript Set Operations</h2><script>
+
+    // Creating two Sets
+    let A = new Set([1, 2, 3, 4]);
+    let B = new Set([3, 4, 5, 6]);
+
+    document.write("Set A: " + [...A] + "<br>");
+    document.write("Set B: " + [...B] + "<br><br>");
+
+    // 1. Union
+    let union = new Set([...A, ...B]);
+    document.write("Union: " + [...union] + "<br>");
+
+    // 2. Intersection
+    let intersection = new Set(
+        [...A].filter(x => B.has(x))
+    );
+    document.write("Intersection: " + [...intersection] + "<br>");
+
+    // 3. Difference (A - B)
+    let difference = new Set(
+        [...A].filter(x => !B.has(x))
+    );
+    document.write("Difference (A-B): " + [...difference] + "<br>");
+
+    // 4. Set Difference (B - A)
+    let setDifference = new Set(
+        [...B].filter(x => !A.has(x))
+    );
+    document.write("Set Difference (B-A): " + [...setDifference] + "<br>");
+
+</script></body>
+</html>
